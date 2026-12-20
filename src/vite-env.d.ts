@@ -14,4 +14,6 @@ interface ImportMetaEnv {
   readonly VITE_PRIVY_APP_ID?: string;
   readonly VITE_MAIN_SITE_URL?: string;
   readonly VITE_RAISE_SITE_URL?: string;
+  readonly VITE_SUPABASE_URL?: string;
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
 }

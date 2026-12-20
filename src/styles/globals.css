@@ -300,6 +300,16 @@ p{margin:0}
 .ctab small{display:block;font:400 12px/18px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.82);margin-top:16px;text-align:right}
 @media (max-width:900px){.ctab{padding-block:96px}.ctab .in{grid-template-columns:1fr}.ctab .btns{justify-content:flex-start}.ctab small{text-align:left}.ctab h2{font-size:36px;line-height:36px}}
 
+/* Waitlist form (inside the CTA band) */
+.wl{margin-top:28px;max-width:520px}
+.wl-label,.wl-done strong{display:block;font:700 14px/20px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#000}
+.wl-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.wl-input{flex:1 1 220px;min-width:0;border:3px solid #000;background:#fff;color:#000;padding:14px 16px;font:500 16px/20px var(--sans)}
+.wl-input:focus{outline:3px solid #000;outline-offset:2px}
+.wl .btn{box-shadow:none}
+.wl-error{margin-top:8px;font:600 14px/20px var(--sans);color:#000;background:#fff;border:2px solid #000;padding:6px 10px;display:inline-block}
+.wl-note,.wl-done p{margin-top:10px!important;font:400 12px/18px var(--mono)!important;letter-spacing:.04em;color:rgba(0,0,0,.82)!important}
+
 /* Footer */
 footer{padding-block:80px 40px}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}

@@ -1,6 +1,7 @@
 import { Button, Eyebrow } from '../ui/Primitives';
 import { links } from '../../lib/links';
 import { raiseHref } from '../../lib/site';
+import { Waitlist } from './Waitlist';
 
 export function Cta() {
   return (
@@ -10,6 +11,7 @@ export function Cta() {
           <Eyebrow style={{ color: '#fff' }}>START EARNING</Eyebrow>
           <h2 style={{ marginTop: 12 }}>Every payment. Every chain. One wallet.</h2>
           <p>Get the wallet on iOS or Android, add the extension to Chrome, link a card or pick a mission. Your first verified action mints XP.</p>
+          <Waitlist />
         </div>
         <div>
           <div className="btns">
