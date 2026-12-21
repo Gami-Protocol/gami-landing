@@ -48,4 +48,9 @@ describe('joinWaitlist', () => {
     const g = vi.fn().mockRejectedValue(new Error('net'));
     expect((await joinWaitlist(cfg, 'a@b.co', null, g as unknown as typeof fetch)).error).toMatch(/reach/);
   });
+  it('gives up after the deadline', async () => {
+    const hang = vi.fn((_u: string, init: RequestInit) => new Promise<Response>((_r, rej) => init.signal!.addEventListener('abort', () => rej(new Error('aborted')))));
+    const r = await joinWaitlist(cfg, 'a@b.co', null, hang as unknown as typeof fetch, 20);
+    expect(r.ok).toBe(false);
+  });
 });

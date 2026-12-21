@@ -51,10 +51,14 @@ export async function joinWaitlist(
   email: string,
   referredBy: string | null,
   fetcher: typeof fetch = fetch,
+  timeoutMs = 15000,
 ): Promise<JoinResult> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetcher(cfg.url, {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', apikey: cfg.key, Authorization: `Bearer ${cfg.key}` },
       body: JSON.stringify({ email: email.trim().toLowerCase(), referral_code: referredBy ?? undefined, source: 'website' }),
     });
@@ -65,5 +69,7 @@ export async function joinWaitlist(
     return { ok: true, referralCode: data.referral_code, already: Boolean(data.already) };
   } catch {
     return { ok: false, error: 'Could not reach the server. Check your connection and try again.' };
+  } finally {
+    clearTimeout(timer);
   }
 }

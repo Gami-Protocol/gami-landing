@@ -10,7 +10,6 @@ export function Waitlist() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
-  const [already, setAlready] = useState(false);
   const [copied, setCopied] = useState(false);
 
   if (!cfg) return null;
@@ -24,7 +23,6 @@ export function Waitlist() {
     const r = await joinWaitlist(cfg!, email, referredBy);
     setBusy(false);
     if (!r.ok) return setError(r.error ?? 'Something went wrong.');
-    setAlready(Boolean(r.already));
     setCode(r.referralCode ?? '');
   }
 
@@ -42,7 +40,7 @@ export function Waitlist() {
     const link = code ? referralLink(code) : null;
     return (
       <div className="wl wl-done" role="status">
-        <strong>{already ? "You're already on the list." : "You're on the list."}</strong>
+        <strong>You're on the list.</strong>
         <p>Check your inbox for a welcome email. Invite friends with your link: every friend who joins earns you XP.</p>
         {link && (
           <div className="wl-row">
@@ -66,7 +64,10 @@ export function Waitlist() {
           autoComplete="email"
           placeholder="you@email.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) setError(null);
+          }}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'wl-error' : undefined}
           disabled={busy}
