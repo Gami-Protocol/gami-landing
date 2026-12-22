@@ -77,7 +77,7 @@ export function Waitlist() {
     return (
       <div className="wl wl-done" role="status">
         <strong>You're on the list.</strong>
-        <p>Your invite link is below and in your welcome email. Share it with friends.</p>
+        <p>{link ? 'Your invite link is below and in your welcome email. Share it with friends.' : 'Check your email for your invite link.'}</p>
         {link && (
           <div className="wl-row">
             <input className="wl-input" readOnly value={link} aria-label="Your referral link" onFocus={(e) => e.currentTarget.select()} />
