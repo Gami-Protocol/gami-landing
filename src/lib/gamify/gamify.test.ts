@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { actionsForTopic, actionsFromKit, actionsFromSignals, kitFor, KITS } from './actions';
 import { featureModule, generateFeatures, isGameOfChance } from './engine';
-import { parseTarget, readTarget, targetHref } from './request';
+import { parseTarget, readTarget, siteName, targetHref } from './request';
 import { extractSignals, MAX_HTML } from './signals';
 import { partnerFromQuery } from '../partners';
 
@@ -39,6 +39,12 @@ describe('reading a page', () => {
     const { actions, leftOut } = actionsFromSignals(s);
     expect(actions.map((a) => a.title)).toContain('Lesson of the day');
     expect(leftOut.map((l) => l.what)).toContain('Following social accounts');
+  });
+  it('shows a name, not a slogan', () => {
+    expect(siteName('Acme School', 'acme.com')).toBe('Acme School');
+    expect(siteName('Learn to Code for Free. Coding Courses & Certifications', 'www.freecodecamp.org')).toBe('freecodecamp.org');
+    expect(siteName('Home', 'acme.com')).toBe('acme.com');
+    expect(siteName(null, 'acme.com')).toBe('acme.com');
   });
   it('tells a login form from a sign-up form', () => {
     const form = (button: string) => `<form><input type="email"><input type="password"><button>${button}</button></form>`;

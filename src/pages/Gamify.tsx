@@ -4,7 +4,7 @@ import { Doors } from '../components/sections/Doors';
 import { Eyebrow, SectionHead } from '../components/ui/Primitives';
 import { actionsForTopic, actionsFromKit, actionsFromSignals, kitById, KITS } from '../lib/gamify/actions';
 import { featureModule, generateFeatures, isGameOfChance, type FeaturePack, type Frequency, type Proof } from '../lib/gamify/engine';
-import { readTarget, targetHref, type Target } from '../lib/gamify/request';
+import { siteName, readTarget, targetHref, type Target } from '../lib/gamify/request';
 import type { SiteSignals } from '../lib/gamify/signals';
 import { navigate, useSearch } from '../lib/router';
 
@@ -83,8 +83,9 @@ function SiteResult({ target, kitId }: { target: Extract<Target, { kind: 'site' 
   }
   const signals = scan.state === 'read' ? scan.signals : null;
   const host = target.site.split('/')[0];
-  const name = signals?.name ?? host;
-  if (isGameOfChance(`${name} ${host.replace(/[.-]/g, ' ')}`)) return <Refused />;
+  const name = siteName(signals?.name ?? null, host);
+  // The whole page title is checked, not only the short name that is shown.
+  if (isGameOfChance(`${signals?.name ?? ''} ${host.replace(/[.-]/g, ' ')}`)) return <Refused />;
 
   const found = signals ? actionsFromSignals(signals) : { actions: [], leftOut: DEFAULT_LEFT_OUT };
   const have = new Set(found.actions.map((a) => a.title));

@@ -34,3 +34,9 @@ export function readTarget(search: string): Target | null {
   const topic = cleanTopic(q.get('for') ?? '');
   return topic.length >= 2 ? { kind: 'topic', topic } : null;
 }
+
+/** The name to show for a site. A long page title is a slogan ("Learn to code for free"), so the address is used instead. */
+export function siteName(title: string | null, host: string): string {
+  const short = title && title.length <= 30 && title.split(' ').length <= 3 && !/^(home|homepage|welcome|index)$/i.test(title);
+  return short ? title : host.replace(/^www\./, '');
+}
