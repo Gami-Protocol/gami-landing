@@ -9,6 +9,8 @@ const CODE_RE = /^[A-Z0-9_-]{3,32}$/;
 
 export interface WaitlistConfig {
   url: string;
+  /** Database function that returns a member's quests and XP. */
+  questsUrl: string;
   key: string;
 }
 
@@ -17,7 +19,7 @@ export function waitlistConfig(env: { VITE_SUPABASE_URL?: string; VITE_SUPABASE_
   const base = (env.VITE_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
   const key = (env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
   if (!/^https:\/\//.test(base) || !key) return null;
-  return { url: `${base}/functions/v1/waitlist-join`, key };
+  return { url: `${base}/functions/v1/waitlist-join`, questsUrl: `${base}/rest/v1/rpc/waitlist_quests`, key };
 }
 
 export function validateEmail(raw: string): string | null {
@@ -72,4 +74,43 @@ export async function joinWaitlist(
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** What `waitlist_quests` returns. The rewards and the cap are set in the database. */
+export interface WaitlistQuests {
+  xp: number;
+  join_xp: number;
+  friend_xp: number;
+  friends: number;
+  friends_in_window: number;
+  friend_cap: number;
+  cap_days: number;
+}
+
+const QUEST_FIELDS = ['xp', 'join_xp', 'friend_xp', 'friends', 'friends_in_window', 'friend_cap', 'cap_days'] as const;
+
+/** A member's quests, or null when they can't be loaded. XP is an extra, so a failure is never shown as an error. */
+export async function loadQuests(cfg: WaitlistConfig, code: string, fetcher: typeof fetch = fetch, timeoutMs = 10000): Promise<WaitlistQuests | null> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetcher(cfg.questsUrl, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', apikey: cfg.key },
+      body: JSON.stringify({ code }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as WaitlistQuests | null;
+    return data && QUEST_FIELDS.every((f) => Number.isFinite(data[f])) ? data : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The cap in words, such as "5 friends every 7 days". */
+export function capText(q: WaitlistQuests): string {
+  return `${q.friend_cap} ${q.friend_cap === 1 ? 'friend' : 'friends'} every ${q.cap_days === 1 ? 'day' : `${q.cap_days} days`}`;
 }

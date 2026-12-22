@@ -41,6 +41,16 @@ src/
 8. **Settlement** — we route, we do not issue.
 9. **CTA + footer.**
 
+## Waitlist quests
+
+`supabase/migrations/20261222150000_waitlist_xp.sql` adds XP for joining the waitlist (50) and for each friend who joins (150). A member is paid for at most 5 friends every 7 days. Change any of these without a deploy:
+
+```sql
+update public.waitlist_xp_settings set friend_cap = 10;
+```
+
+The site reads these numbers from the database. Until the migration is applied the form works as before and shows no XP. Emails are not confirmed, so the cap is what limits fake sign-ups.
+
 ## Rules the copy keeps
 
 - No card-network or issuer brand names anywhere in `src/` (CI greps for them). Naming one is a claim about a commercial relationship.
