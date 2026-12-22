@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { SvgDefs } from './components/ui/Icons';
 import { Nav } from './components/sections/Nav';
 import { Hero } from './components/sections/Hero';
+import { OneLink } from './components/sections/OneLink';
 import { HowItWorks } from './components/sections/HowItWorks';
 import { Wallet } from './components/sections/Wallet';
 import { Extension } from './components/sections/Extension';
@@ -11,6 +12,7 @@ import { RampChart } from './components/sections/RampChart';
 import { Settlement } from './components/sections/Settlement';
 import { Cta } from './components/sections/Cta';
 import { Footer } from './components/sections/Footer';
+import { Gamify } from './pages/Gamify';
 import { Raise } from './pages/Raise';
 import { Partners } from './pages/Partners';
 import { Docs } from './pages/Docs';
@@ -21,6 +23,7 @@ function Home() {
   return (
     <main id="top">
       <Hero />
+      <OneLink />
       <HowItWorks />
       <Wallet />
       <Extension />
@@ -35,15 +38,16 @@ function Home() {
 
 const pages: Record<string, { title: string; el: () => JSX.Element }> = {
   '/': { title: 'Gami Protocol', el: Home },
+  '/gamify': { title: 'Gamify anything · Gami Protocol', el: Gamify },
   '/raise': { title: 'Raise · Gami Protocol', el: Raise },
   '/partners': { title: 'Partners · Gami Protocol', el: Partners },
   '/docs': { title: 'Docs · Gami Protocol', el: Docs },
 };
 
 /**
- * Home page order is the explainer: pay → wallet → extension → play and quest → the ramp → settlement → plug in → CTA.
+ * Home page order is the explainer: paste a link → where it runs → pay → wallet → extension → play and quest → the ramp → settlement → plug in → CTA.
  * The consumer story runs first and the company story (MCP server, partners) follows it.
- * Section bands alternate (plain / band) so each pair reads as a step down the page. /raise, /partners and /docs are separate pages.
+ * Section bands alternate (plain / band) so each pair reads as a step down the page. /gamify, /raise, /partners and /docs are separate pages.
  */
 export default function App() {
   useLinkInterceptor();

@@ -1,7 +1,7 @@
 import { Hexagon } from '../ui/Icons';
-import { Button, Eyebrow, LiveBadge } from '../ui/Primitives';
+import { Eyebrow, LiveBadge } from '../ui/Primitives';
 import { PhoneMock } from '../mocks/PhoneMock';
-import { links } from '../../lib/links';
+import { GamifyBox } from '../GamifyBox';
 
 export function Hero() {
   return (
@@ -18,16 +18,13 @@ export function Hero() {
           <div className="coin card">CARD<span>•• 4417</span></div>
         </div>
         <div>
-          <Eyebrow>WALLET · EXTENSION · CARD · QUESTS</Eyebrow>
-          <h1 style={{ marginTop: 16 }}>Every card payment <span className="p">earns</span> onchain.</h1>
+          <Eyebrow>ONE LINK · GAMIFY ANYTHING</Eyebrow>
+          <h1 style={{ marginTop: 16 }}>One link. <span className="p">Gamify</span> anything.</h1>
           <p className="lead">
-            Pay with your card, play a mission, finish a quest. The protocol verifies the action, mints XP to your wallet in real time,
-            and lets you ramp XP into GAMI or settle rewards in USDC on Base. No gas. No seed phrase.
+            Paste a site, a shop, a class or a habit. Gami drafts the quests, XP, streaks and badges. List it in the portal, play it in
+            Chrome and keep the XP in your wallet.
           </p>
-          <div className="cta">
-            <Button size="lg" href="#cta">Get the wallet</Button>
-            <Button size="lg" variant="outline" href={links.chromeStore}>Add the extension</Button>
-          </div>
+          <GamifyBox />
           <div className="stats">
             <div className="stat"><div className="v">1<em>:</em>1</div><div className="l">XP per £1 settled · base rate</div></div>
             <div className="stat"><div className="v">8453</div><div className="l">Base chain ID · gasless for you</div></div>

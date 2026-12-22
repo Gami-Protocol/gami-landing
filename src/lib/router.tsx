@@ -8,19 +8,25 @@ const NAV_EVENT = 'gami:navigate';
 
 export const normalisePath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p) || '/';
 
-export function usePath(): string {
-  const [path, setPath] = useState(() => normalisePath(window.location.pathname));
+/** Re-renders when the router or the browser's back button changes the address. */
+function useLocationPart(read: () => string): string {
+  const [part, setPart] = useState(read);
   useEffect(() => {
-    const sync = () => setPath(normalisePath(window.location.pathname));
+    const sync = () => setPart(read());
     window.addEventListener('popstate', sync);
     window.addEventListener(NAV_EVENT, sync);
     return () => {
       window.removeEventListener('popstate', sync);
       window.removeEventListener(NAV_EVENT, sync);
     };
-  }, []);
-  return path;
+  }, [read]);
+  return part;
 }
+
+const readPath = () => normalisePath(window.location.pathname);
+const readSearch = () => window.location.search;
+export const usePath = () => useLocationPart(readPath);
+export const useSearch = () => useLocationPart(readSearch);
 
 function scrollToHash(hash: string) {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
