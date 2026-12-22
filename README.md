@@ -62,7 +62,7 @@ src/
 update public.waitlist_xp_settings set friend_cap = 10;
 ```
 
-The site reads these numbers from the database. Until the migration is applied the form works as before and shows no XP. Emails are not confirmed, so the cap is what limits fake sign-ups.
+The site reads these numbers from the database. The sign-up box needs the two public Supabase values in `.env.production`; a variable set in Vercel wins over that file. Emails are not confirmed, so the cap is what limits fake sign-ups.
 
 ## Rules the copy keeps
 
