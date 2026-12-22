@@ -4,10 +4,10 @@ import { links } from '../lib/links';
 import {
   ASSETS,
   CATEGORIES,
-  EMPTY_PARTNER,
   buildManifest,
   manifestJson,
   mcpSnippet,
+  partnerFromQuery,
   validatePartner,
   webMcpSnippet,
   type Category,
@@ -36,7 +36,7 @@ export function Partners() {
       <section className="pghead hexbg">
         <div className="wrap pgrid one">
           <div>
-            <Eyebrow>PARTNERS · MCP + AGENTIC WEB TOOL</Eyebrow>
+            <Eyebrow>PARTNER PORTAL · MCP + AGENTIC WEB TOOL</Eyebrow>
             <h1>List your platform. Let an agent do it.</h1>
             <p className="intro">
               Add your site, game or store to the Gami registry from your editor, your agent or one JSON file. You describe the reward once, it is
@@ -101,7 +101,7 @@ export function Partners() {
 }
 
 function Register() {
-  const [form, setForm] = useState<PartnerInput>(EMPTY_PARTNER);
+  const [form, setForm] = useState<PartnerInput>(() => partnerFromQuery(window.location.search));
   const [touched, setTouched] = useState(false);
   const [tab, setTab] = useState<Tab>('manifest');
   const [copied, setCopied] = useState(false);

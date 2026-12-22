@@ -4,6 +4,7 @@ import { links } from '../../lib/links';
 import { isRaiseHost, mainHref, raiseHref } from '../../lib/site';
 
 const mainItems = (): Array<[string, string]> => [
+  ['/gamify', 'Gamify'],
   ['/#how', 'How it works'],
   ['/#wallet', 'Wallet'],
   ['/#extension', 'Extension'],

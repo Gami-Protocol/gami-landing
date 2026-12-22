@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_DOCS_URL?: string;
   readonly VITE_RAISE_URL?: string;
   readonly VITE_PARTNERS_API_URL?: string;
+  readonly VITE_PORTAL_URL?: string;
   readonly VITE_GAMI_TOKEN_ADDRESS?: string;
   readonly VITE_GAMI_TOKEN_CHAIN?: string;
   readonly VITE_SEED_GAMI_WHOLE?: string;

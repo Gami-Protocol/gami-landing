@@ -42,9 +42,9 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:12px;font:700 24px/32px var(--display);letter-spacing:-.025em;text-transform:uppercase}
 .brand .mark{width:36px;height:36px;display:block;transition:transform .2s;box-shadow:0 0 20px var(--glow)}
 .brand:hover .mark{transform:rotate(12deg)}
-.navlinks{display:flex;gap:28px;font:500 14px/20px var(--sans)}
+.navlinks{display:flex;gap:20px;white-space:nowrap;font:500 14px/20px var(--sans)}
 .navlinks a:hover{color:var(--accent)}
-.navcta{display:flex;gap:12px;align-items:center}
+.navcta{display:flex;gap:12px;align-items:center;white-space:nowrap}
 .navcta .quiet{font:700 12px/16px var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-secondary);padding:8px 0}
 .navcta .quiet:hover{color:var(--accent)}
 @media (max-width:900px){.navlinks{display:none}}
@@ -499,8 +499,41 @@ input[type=range]{width:100%;accent-color:var(--primary)}
 .menu nav a{padding:12px 18px;border-top:1px solid var(--border-hairline);font:500 14px/20px var(--sans)}
 .menu nav a:first-child{border-top:0}
 .menu nav a:hover{color:var(--accent)}
-@media (max-width:1100px){.navlinks{display:none}.menu{display:block}.nav .wrap{gap:12px}}
+@media (max-width:1239px){.navlinks{display:none}.menu{display:block}.nav .wrap{gap:12px}}
 @media (max-width:640px){.navcta .quiet{display:none}}
-@media (max-width:1100px){.menu{margin-left:auto}}
+@media (max-width:1239px){.menu{margin-left:auto}}
 .chainfacts{margin:4px 0 8px}
 .chainfacts dd{text-align:right;max-width:28ch}
+
+/* One-link engine: the box, the quests it returns and the three places they go */
+.sec.slim{padding-block:64px}
+.gbox{margin-top:8px;max-width:640px}
+.gbox-row{display:flex;gap:12px}
+.gbox-row .inp{flex:1;min-width:0;border-width:3px;font-size:18px}
+.gbox-row .btn{white-space:nowrap}
+.gbox .err{margin-top:12px}
+.presets a{border:2px solid var(--border-strong);color:var(--fg);padding:6px 14px;font:500 13px/20px var(--mono)}
+.presets a:hover{background:var(--bg-white);color:#000}
+.gname{overflow-wrap:anywhere}
+.quests{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.quests li{border:3px solid var(--border);background:var(--card);box-shadow:var(--shadow);padding:24px;min-width:0}
+.quests .qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.quests .qxp{font:700 24px/28px var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.quests h3{font-size:20px;line-height:28px;margin-top:16px;overflow-wrap:anywhere}
+.quests p{font-size:15px;line-height:22px;color:var(--fg-secondary);margin-top:6px;overflow-wrap:anywhere}
+.quests .qwhy{font-size:13px;line-height:20px;color:var(--fg-muted);margin-top:12px}
+.gfacts{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.gfacts h3{font-size:18px;line-height:24px}
+.leftout{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;font-size:14px;line-height:20px;color:var(--fg-muted)}
+.leftout b{color:var(--fg);font-weight:600}
+.gnote{margin-top:24px;max-width:70ch}
+.doors>.cd{display:flex;flex-direction:column;align-items:flex-start}
+.doors>.cd>.btn,.door-wallet{margin-top:auto}
+.doors>.cd>p{margin:8px 0 24px}
+.door-wallet{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.door-btns{display:grid;gap:12px}
+.qr{width:112px;height:112px;flex:none;border:3px solid var(--border)}
+@media (max-width:1100px) and (min-width:981px){.door-wallet{flex-direction:column-reverse;align-items:flex-start}}
+@media (max-width:900px){.gfacts{grid-template-columns:1fr;gap:32px}}
+@media (max-width:560px){.gbox-row{flex-direction:column;gap:16px}.sec.slim{padding-block:48px}}
+@media (hover:none) and (max-width:900px){.qr{display:none}}

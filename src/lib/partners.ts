@@ -41,6 +41,20 @@ export const EMPTY_PARTNER: PartnerInput = {
   webAgent: true,
 };
 
+/** Starting values from the address, as the one-link engine hands them over. Anything invalid is ignored. */
+export function partnerFromQuery(search: string): PartnerInput {
+  const q = new URLSearchParams(search);
+  const trigger = q.get('trigger') ?? '';
+  const xp = q.get('xp') ?? '';
+  return {
+    ...EMPTY_PARTNER,
+    name: (q.get('name') ?? '').trim().slice(0, 60),
+    origin: normaliseOrigin(q.get('site') ?? '') ?? '',
+    trigger: TRIGGER_RE.test(trigger) ? trigger.slice(0, 80) : EMPTY_PARTNER.trigger,
+    xp: /^[1-9]\d{0,3}$/.test(xp) ? xp : EMPTY_PARTNER.xp,
+  };
+}
+
 export type PartnerErrors = Partial<Record<keyof PartnerInput, string>>;
 
 const TRIGGER_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;

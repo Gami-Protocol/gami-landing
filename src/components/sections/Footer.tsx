@@ -5,8 +5,8 @@ import { mainHref, raiseHref } from '../../lib/site';
 type Col = [string, Array<[string, string]>];
 
 const rawCols = (): Col[] => [
-  ['Products', [['/#wallet', 'Wallet'], ['/#extension', 'Chrome extension'], ['/#how', 'Card rewards'], ['/#quests', 'Quests and games'], ['/#ramp', 'XP economics']]],
-  ['Developers', [['/partners', 'List your project'], ['/#companies', 'MCP server'], ['/#companies', 'Agentic web tool'], [links.docs, 'Documentation']]],
+  ['Products', [['/gamify', 'Gamify anything'], ['/#wallet', 'Wallet'], ['/#extension', 'Chrome extension'], ['/#how', 'Card rewards'], ['/#quests', 'Quests and games'], ['/#ramp', 'XP economics']]],
+  ['Developers', [['/partners', 'Partner portal'], ['/#companies', 'MCP server'], ['/#companies', 'Agentic web tool'], [links.docs, 'Documentation']]],
   ['Protocol', [['/#settlement', 'Settlement'], [raiseHref(), 'Token raise'], ['/#', 'Privacy'], ['/#', 'Terms']]],
 ];
 

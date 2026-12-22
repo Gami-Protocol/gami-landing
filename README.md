@@ -12,6 +12,8 @@ npm run dev        # http://localhost:5173
 npm run verify     # typecheck + tests + production build
 ```
 
+`npm run dev` also serves `/api/gamify`, which Vercel runs as a function in production.
+
 Copy `.env.example` to `.env` to wire the store and docs links. Empty values fall back to in-page anchors.
 
 ## Layout
@@ -21,6 +23,7 @@ src/
   App.tsx                     section order = the explainer
   styles/tokens.css           ARCADE tokens, dark + light (Foundation) themes
   styles/globals.css          component styles, stable class names
+  lib/gamify/                 one-link engine: read a page, pick actions, price quests (pure, tested)
   lib/economics.ts            ramp maths (pure, tested)
   lib/links.ts                env-driven outbound links
   components/ui/              Button, Eyebrow, TrustBadge, icons, Gami mark
@@ -29,9 +32,19 @@ src/
                               Companies, RampChart, Settlement, Cta, Footer
 ```
 
+## One link
+
+`/gamify?site=example.com` reads that page and drafts quests for it. `/gamify?for=running club` does the same from a few words. Both addresses can be shared.
+
+- `api/gamify.ts` fetches the page on the server and returns only what people can do there, never the page. `api/_fetchPage.ts` refuses private addresses at connect time.
+- `src/lib/gamify/engine.ts` follows the generator in the Gami NOVA app. Change the numbers there first.
+- `?site=` is the same parameter the Chrome extension's "Add Gami to this site" button sends, so it can point here.
+- The limit of 10 checks a minute is per server instance. Add a Vercel Firewall rule on `/api/gamify` for a hard limit.
+
 ## Page order
 
-1. **Hero** — card payment earns onchain; wallet mock with XP, GAMI, USDC and card badges.
+1. **Hero** — the one-link box; wallet mock with XP, GAMI, USDC and card badges.
+   **One link** — partner portal, Chrome extension and mobile wallet.
 2. **How it works** — Pay → Verify → Mint → Ramp, then the distribution of one £100 payment.
 3. **Wallet** — ledger, convert flow (1,000 XP floor), USDC on Base, card provisioning.
 4. **Extension** — side panel: quests on the current site, NOVA, rewards, passkey.
