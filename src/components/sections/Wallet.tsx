@@ -12,7 +12,7 @@ const features = [
 
 export function Wallet() {
   return (
-    <section className="sec" id="wallet">
+    <section className="sec" id="wallet-features">
       <div className="wrap">
         <SectionHead
           eyebrow="GAMI WALLET · iOS AND ANDROID"

@@ -1,27 +1,3 @@
-/** Hero device: Gami Wallet home with XP, level, card spend and balances. Square-cornered per ARCADE. */
-export function PhoneMock() {
-  return (
-    <div className="phone" aria-label="Gami Wallet home screen">
-      <div className="notch"><span>9:41</span><span>BASE · 8453</span></div>
-      <div className="scr">
-        <div className="ttl">GAMI WALLET</div>
-        <div className="xpbig">12,480<small>XP · LEVEL 7</small></div>
-        <div className="lvl"><span>LEVEL 7</span><span>2,020 XP TO 8</span></div>
-        <div className="bar"><i /></div>
-        <div className="qcard">
-          <div className="qn">Card spend · this week</div>
-          <div className="qs">£186.40 settled across 4 payments</div>
-          <div className="qx">+186 XP · STREAK ×1.2</div>
-        </div>
-        <div className="qrow">
-          <div className="chip">GAMI<b>48.2</b></div>
-          <div className="chip">USDC<b>21.10</b></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** Wallet section device: rewards ledger and the convert flow. */
 export function WalletLedgerMock() {
   return (

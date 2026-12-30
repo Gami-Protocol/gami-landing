@@ -27,8 +27,9 @@ src/
   lib/economics.ts            ramp maths (pure, tested)
   lib/links.ts                env-driven outbound links
   components/ui/              Button, Eyebrow, TrustBadge, icons, Gami mark
-  components/mocks/           phone, side panel and mission card mocks
-  components/sections/        Nav, Hero, HowItWorks, Wallet, Extension, Quests,
+  components/mocks/           wallet, side panel and mission card mocks
+  lib/story/                  scroll animations and the 3D stage (three.js, loaded on demand)
+  components/sections/        Nav, Story, HowItWorks, Wallet, Extension, Quests,
                               Companies, RampChart, Settlement, Cta, Footer
 ```
 
@@ -43,8 +44,8 @@ src/
 
 ## Page order
 
-1. **Hero** — the one-link box; wallet mock with XP, GAMI, USDC and card badges.
-   **One link** — partner portal, Chrome extension and mobile wallet.
+1. **Story** — scroll-driven opening: 3D card, wallet screens, XP hub, XP to GAMI slider, journey line.
+   **One link** — the one-link box; partner portal, Chrome extension and mobile wallet.
 2. **How it works** — Pay → Verify → Mint → Ramp, then the distribution of one £100 payment.
 3. **Wallet** — ledger, convert flow (1,000 XP floor), USDC on Base, card provisioning.
 4. **Extension** — side panel: quests on the current site, NOVA, rewards, passkey.
@@ -53,6 +54,15 @@ src/
 7. **XP economics** — interactive twelve-month ramp of XP, GAMI and USDC.
 8. **Settlement** — we route, we do not issue.
 9. **CTA + footer.**
+
+## Scroll story
+
+`Story.tsx` opens the homepage. `lib/story/scroll.ts` holds two reusable animations: `scrollHub` (one shape moves to the centre, grows and connects to the others) and `journeyLine` (a line that draws itself with the scroll position). `lib/story/stage.ts` moves the 3D card, phone and coin between poses.
+
+- three.js loads only on the homepage, after the page renders. Without WebGL the story shows still images from `public/story/`.
+- With reduced motion on, the hub and line show their finished state.
+- The slider uses `R0_GAMI_PER_XP` and `CONVERT_FLOOR_XP` from `lib/economics.ts`. The "not live yet" copy changes when `VITE_GAMI_TOKEN_ADDRESS` is set.
+- The card is a concept design and is labelled as one.
 
 ## Waitlist quests
 
