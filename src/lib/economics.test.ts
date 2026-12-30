@@ -38,19 +38,19 @@ describe('xpEarned', () => {
 });
 
 describe('gamiConverted', () => {
-  it('pays nothing at or below the convert floor', () => {
-    expect(gamiConverted(CONVERT_FLOOR_XP, 1, 0)).toBe(0);
+  it('converts the whole amount from the minimum up, as the wallet quotes it', () => {
     expect(gamiConverted(CONVERT_FLOOR_XP - 1, 1, 0)).toBe(0);
+    expect(gamiConverted(CONVERT_FLOOR_XP, 1, 0)).toBeCloseTo(10, 10);
+    expect(gamiConverted(1250, 1, 0)).toBeCloseTo(12.5, 10);
   });
-  it('converts only the chosen share of XP above the floor', () => {
-    const xp = CONVERT_FLOOR_XP + 2000;
-    expect(gamiConverted(xp, 0.5, 0)).toBeCloseTo(1000 * R0_GAMI_PER_XP, 10);
-    expect(gamiConverted(xp, 0, 0)).toBe(0);
+  it('applies the minimum to the share being converted', () => {
+    expect(gamiConverted(3000, 0.5, 0)).toBeCloseTo(1500 * R0_GAMI_PER_XP, 10);
+    expect(gamiConverted(1500, 0.5, 0)).toBe(0);
+    expect(gamiConverted(3000, 0, 0)).toBe(0);
   });
   it('clamps the share into 0–1', () => {
-    const xp = CONVERT_FLOOR_XP + 100;
-    expect(gamiConverted(xp, 7, 0)).toBe(gamiConverted(xp, 1, 0));
-    expect(gamiConverted(xp, -1, 0)).toBe(0);
+    expect(gamiConverted(3000, 7, 0)).toBe(gamiConverted(3000, 1, 0));
+    expect(gamiConverted(3000, -1, 0)).toBe(0);
   });
 });
 

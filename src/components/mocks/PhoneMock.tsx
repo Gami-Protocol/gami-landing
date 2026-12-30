@@ -16,7 +16,7 @@ export function WalletLedgerMock() {
           <div className="r"><span>CONVERT</span><b>4,000 XP</b></div>
           <div className="big">38.1 GAMI</div>
           <div className="r"><span>RATE</span><b>0.00952 GAMI / XP</b></div>
-          <div className="r"><span>FLOOR</span><b>1,000 XP</b></div>
+          <div className="r"><span>MINIMUM</span><b>1,000 XP</b></div>
         </div>
         <div className="pbtn">Confirm · gasless</div>
       </div>

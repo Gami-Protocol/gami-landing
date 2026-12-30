@@ -4,7 +4,7 @@
  * These are the same shapes the wallet's `lib/conversion.ts` describes:
  *   - the conversion rate falls as outstanding XP supply grows,
  *     R(t) = R0 · (S_target / S(t))^alpha, so four times the supply halves the rate
- *   - only XP above the convert floor converts
+ *   - a conversion needs at least the convert minimum; the whole amount then converts
  *   - USDC rewards are a merchant rule on settled spend, not a market
  *
  * The constants here are placeholders for marketing. When the ledger exposes
@@ -23,7 +23,7 @@ export interface RampInputs {
   monthlySpend: number;
   /** XP per month from quests, missions and yield tasks. */
   monthlyPlayXp: number;
-  /** Share (0–1) of convertible XP the user converts to GAMI. */
+  /** Share (0–1) of earned XP the user converts to GAMI. */
   convertShare: number;
   /** Merchant USDC rule as a share of settled spend (0–1). */
   merchantRule: number;
@@ -47,10 +47,10 @@ export function xpEarned(month: number, monthlySpend: number, monthlyPlayXp: num
   return (monthlySpend + monthlyPlayXp) * m * (1 + STREAK_LIFT_PER_MONTH * m);
 }
 
-/** GAMI received for converting `share` of the XP above the floor at month `month`. */
+/** GAMI for converting `share` of `xp` at month `month`. Amounts under the minimum convert to nothing. */
 export function gamiConverted(xp: number, share: number, month: number): number {
-  const convertible = Math.max(0, xp - CONVERT_FLOOR_XP);
-  return clamp01(share) * convertible * conversionRate(month);
+  const amount = clamp01(share) * Math.max(0, xp);
+  return amount < CONVERT_FLOOR_XP ? 0 : amount * conversionRate(month);
 }
 
 /** Cumulative USDC settled by the merchant rule after `month` months. */

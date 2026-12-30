@@ -46,7 +46,7 @@ function Panel({ id, data, color, height, label, ariaLabel, end, floor, focal }:
         <>
           <line x1={padL} x2={padL + iw} y1={y(floor)} y2={y(floor)} stroke="#9ca3af" strokeWidth={2} strokeDasharray="6 6" />
           <text x={padL + iw - 4} y={y(floor) - 6} textAnchor="end" fill="#9ca3af" style={{ ...mono, letterSpacing: 1 }}>
-            CONVERT FLOOR {fmt(floor)} XP
+            CONVERT MINIMUM {fmt(floor)} XP
           </text>
         </>
       ) : null}
@@ -98,7 +98,7 @@ export function RampChart() {
             <div className="ctrl">
               <label htmlFor="conv">XP converted to GAMI <output id="convOut">{conv}%</output></label>
               <input type="range" id="conv" min={0} max={100} step={5} value={conv} onChange={(e) => setConv(+e.target.value)} />
-              <p>Only XP above the 1,000 XP floor converts. The rest stays as XP for quests.</p>
+              <p>Each conversion needs at least {fmt(CONVERT_FLOOR_XP)} XP. The rest stays as XP for quests.</p>
             </div>
             <div className="ctrl">
               <label htmlFor="rule">Merchant USDC rule <output id="ruleOut">{rule.toFixed(2).replace(/0$/, '')}%</output></label>
@@ -119,7 +119,7 @@ export function RampChart() {
                 <span className="s1">XP earned · card + play</span>
                 <span className="s2">GAMI converted</span>
                 <span className="s3">USDC settled</span>
-                <span className="s4">Convert floor</span>
+                <span className="s4">Convert minimum</span>
               </div>
             </div>
             <Panel id="cXp" data={s.xp} color={SERIES.xp} height={300} label="XP EARNED · CARD + PLAY" ariaLabel="XP earned over twelve months" end={(v) => `${fmt(v)} XP`} floor={CONVERT_FLOOR_XP} focal />

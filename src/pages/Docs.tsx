@@ -114,7 +114,7 @@ gami_partner_submit(manifest)              // planned: list your project`}</pre>
             <ul>
               <li>The base rate is 1 XP per £1 settled. Streaks lift it. A refund reverses the XP it minted, and the ledger shows both lines.</li>
               <li>XP converts to GAMI at a live rate that falls as outstanding XP supply grows: R(t) = R0 · (S_target / S(t))^α. Four times the supply halves the rate when α is 0.5.</li>
-              <li>Only XP above the convert floor converts. The floor is {CONVERT_FLOOR_XP.toLocaleString('en-US')} XP; below it, gas and rounding eat the payout.</li>
+              <li>Each conversion needs at least {CONVERT_FLOOR_XP.toLocaleString('en-US')} XP, and the whole amount converts. Below that, gas and rounding eat the payout.</li>
               <li>USDC rewards are a merchant rule on settled spend, not a market. Same rule, same spend, same payout.</li>
             </ul>
             <p className="dnote">The constants on the XP economics chart are illustrative. The wallet quotes the real rate.</p>

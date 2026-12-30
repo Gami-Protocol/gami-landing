@@ -14,8 +14,9 @@ type Stations = Record<Station, { card: Pose; phone: Pose; coin: Pose }>;
 /** Words below the object instead of beside it. Keep in step with the media query in story.css. */
 const STACKED = '(max-width:639px),(max-width:900px) and (max-aspect-ratio:1/1)';
 
-/** Starts the stage inside `host`. Throws when WebGL is not available; returns a cleanup function. */
-export function startStage(host: HTMLElement, chaps: HTMLElement[], hub: HTMLElement) {
+/** Starts the stage inside `host`. Throws when WebGL is not available; returns a cleanup function.
+ * Calls `onFail` when a wallet screen does not load. */
+export function startStage(host: HTMLElement, chaps: HTMLElement[], hub: HTMLElement, onFail: () => void) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = document.createElement('canvas')
   const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true })
@@ -110,7 +111,7 @@ export function startStage(host: HTMLElement, chaps: HTMLElement[], hub: HTMLEle
   phone.add(glass)
   const load = new T.TextureLoader()
   const screens = ['/story/home.png', '/story/wallet.png', '/story/convert.png'].map((src, i) => {
-    const t = load.load(src, () => kick()); t.encoding = T.sRGBEncoding; t.anisotropy = 8
+    const t = load.load(src, () => kick(), undefined, onFail); t.encoding = T.sRGBEncoding; t.anisotropy = 8
     const m = face(PW - .18, PH - .02, .3, new T.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, opacity: i ? 0 : 1 }))
     m.position.z = .206 + i * .003; phone.add(m); return m
   })

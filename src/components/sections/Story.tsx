@@ -134,7 +134,13 @@ export function Story() {
     import('../../lib/story/stage')
       .then(({ startStage }) => {
         if (gone || !root.current || !host.current) return;
-        stop = startStage(host.current, [...root.current.querySelectorAll<HTMLElement>('.chap')], root.current.querySelector<HTMLElement>('.hub')!);
+        stop = startStage(host.current, [...root.current.querySelectorAll<HTMLElement>('.chap')], root.current.querySelector<HTMLElement>('.hub')!, () => {
+          // A wallet screen did not load: drop the 3D stage and show the still pictures.
+          if (gone) return;
+          stop();
+          stop = () => {};
+          setFlat(true);
+        });
       })
       .catch(() => {
         // No WebGL, or the 3D chunk did not load: show still pictures instead.

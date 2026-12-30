@@ -47,7 +47,7 @@ src/
 1. **Story** — scroll-driven opening: 3D card, wallet screens, XP hub, XP to GAMI slider, journey line.
    **One link** — the one-link box; partner portal, Chrome extension and mobile wallet.
 2. **How it works** — Pay → Verify → Mint → Ramp, then the distribution of one £100 payment.
-3. **Wallet** — ledger, convert flow (1,000 XP floor), USDC on Base, card provisioning.
+3. **Wallet** — ledger, convert flow (1,000 XP minimum), USDC on Base, card provisioning.
 4. **Extension** — side panel: quests on the current site, NOVA, rewards, passkey.
 5. **Quests · Games · Yield tasks** — three XP sources, a sponsored mission, studio mission pools, trust-level table.
 6. **For companies** — MCP server tools, quest council, agentic web tool, automated rewarding pipeline.
