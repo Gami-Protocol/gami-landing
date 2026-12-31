@@ -5,14 +5,14 @@ import { WalletLedgerMock } from '../mocks/PhoneMock';
 
 const features = [
   { icon: Icon.List, title: 'XP and rewards history', body: 'Every settled payment, quest and conversion as a ledger line. Reversals are shown, not hidden.' },
-  { icon: Icon.Swap, title: 'Convert XP to GAMI', body: 'At the live rate the MCP core quotes. The convert floor is 1,000 XP; below it gas and rounding eat the payout.' },
+  { icon: Icon.Swap, title: 'Convert XP to GAMI', body: 'At the live rate the MCP core quotes. The minimum is 1,000 XP; below it gas and rounding eat the payout.' },
   { icon: Icon.Dollar, title: 'USDC rewards, settled', body: 'Stablecoin rewards land on Base. Solana balances read straight from public RPCs.' },
   { icon: Icon.Wallet, title: 'Card provisioning', body: 'Add the card to your phone wallet from inside the app. Rolling out as issuing partners come online.' },
 ];
 
 export function Wallet() {
   return (
-    <section className="sec" id="wallet">
+    <section className="sec" id="wallet-features">
       <div className="wrap">
         <SectionHead
           eyebrow="GAMI WALLET · iOS AND ANDROID"

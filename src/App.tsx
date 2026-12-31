@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { SvgDefs } from './components/ui/Icons';
 import { Nav } from './components/sections/Nav';
-import { Hero } from './components/sections/Hero';
+import { Story } from './components/sections/Story';
 import { OneLink } from './components/sections/OneLink';
 import { HowItWorks } from './components/sections/HowItWorks';
 import { Wallet } from './components/sections/Wallet';
@@ -22,7 +22,7 @@ import { isRaiseHost } from './lib/site';
 function Home() {
   return (
     <main id="top">
-      <Hero />
+      <Story />
       <OneLink />
       <HowItWorks />
       <Wallet />
@@ -45,7 +45,7 @@ const pages: Record<string, { title: string; el: () => JSX.Element }> = {
 };
 
 /**
- * Home page order is the explainer: paste a link → where it runs → pay → wallet → extension → play and quest → the ramp → settlement → plug in → CTA.
+ * Home page order is the explainer: the scroll story (card, wallet, XP, token, journey) → paste a link and where it runs → pay → wallet → extension → play and quest → the ramp → settlement → plug in → CTA.
  * The consumer story runs first and the company story (MCP server, partners) follows it.
  * Section bands alternate (plain / band) so each pair reads as a step down the page. /gamify, /raise, /partners and /docs are separate pages.
  */
