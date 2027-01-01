@@ -1,6 +1,5 @@
 import { Button, Eyebrow } from '../ui/Primitives';
 import { links } from '../../lib/links';
-import { raiseHref } from '../../lib/site';
 import { Waitlist } from './Waitlist';
 
 export function Cta() {
@@ -22,8 +21,7 @@ export function Cta() {
           <small>
             Card provisioning rolls out with issuing partners. XP, quests and missions work today. Studios and companies:{' '}
             <a href="/partners" style={{ textDecoration: 'underline' }}>list your project</a> or read the{' '}
-            <a href={links.docs} style={{ textDecoration: 'underline' }}>docs</a>. Buying the token:{' '}
-            <a href={raiseHref()} style={{ textDecoration: 'underline' }}>see the raise</a>.
+            <a href={links.docs} style={{ textDecoration: 'underline' }}>docs</a>.
           </small>
         </div>
       </div>

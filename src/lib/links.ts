@@ -18,14 +18,10 @@ export const links = {
   /** Chrome Web Store listing. Override with VITE_CHROME_STORE_URL. */
   chromeStore: env.VITE_CHROME_STORE_URL || 'https://chromewebstore.google.com/detail/gami/jncjhnnikcigmhmlikpfbjnnflfbadbo',
   docs: env.VITE_DOCS_URL || '/docs',
-  /** Live sale app. Empty until the round is cleared to open; the raise page then asks for an allocation by email. */
-  raise: env.VITE_RAISE_URL || '',
   /** POST endpoint for partner submissions. Empty falls back to email. */
   partnersApi: env.VITE_PARTNERS_API_URL || '',
   /** Hosted partner portal, once it has a public address. Empty uses this site's own /partners page. */
   portal: (env.VITE_PORTAL_URL || '').replace(/\/+$/, ''),
-  /** Public Privy app ID (not a secret). Empty hides card funding. */
-  privyAppId: env.VITE_PRIVY_APP_ID || '',
   contact: 'admin@gamiprotocol.io',
 };
 
