@@ -1,1 +1,16 @@
-{ "framework": "vite", "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "raise.gamiprotocol.io" }],
+      "destination": "https://gamiprotocol.io/raise",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/raise", "destination": "/api/gone" },
+    { "source": "/raise/(.*)", "destination": "/api/gone" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

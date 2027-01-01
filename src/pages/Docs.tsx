@@ -1,7 +1,6 @@
 import { GamiMark } from '../components/ui/Icons';
 import { Button, Eyebrow, TrustBadge } from '../components/ui/Primitives';
 import { links } from '../lib/links';
-import { raiseHref } from '../lib/site';
 import { CONVERT_FLOOR_XP } from '../lib/economics';
 import { SCHEMA } from '../lib/partners';
 
@@ -121,7 +120,6 @@ gami_partner_submit(manifest)              // planned: list your project`}</pre>
 
             <h2 id="token">The GAMI token</h2>
             <p>GAMI is a fixed-supply ERC-20 with Base as its home chain and LayerZero bridges to other chains. It is on testnet only. The convert flow and the contract link appear only when the contract address is published, so check any address against Gami's own channels before you use it.</p>
-            <p>The early-bird raise and the launch pools are on the <a href={raiseHref()}>raise page</a>. Every number there is a placeholder until the round is cleared to open.</p>
 
             <h2 id="security">Security model</h2>
             <ul>
